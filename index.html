@@ -179,8 +179,8 @@
                   <div class="code-line"><span class="ln-key">"role"</span><span class="ln-punct">:</span> <span class="ln-string">"Founder"</span><span class="ln-punct">,</span></div>
                   <div class="code-line"><span class="ln-key">"org"</span><span class="ln-punct">:</span> <span class="ln-string">"sbl.you"</span><span class="ln-punct">,</span></div>
                   <div class="code-line"><span class="ln-key">"period"</span><span class="ln-punct">:</span> <span class="ln-string">"Jun 2026 - Present"</span><span class="ln-punct">,</span></div>
-                  <div class="code-line"><span class="ln-key">"desc"</span><span class="ln-punct">:</span> <span class="ln-string">"Science-based lifting, handled for you. Training, sleep, fatigue and nutrition read together by ALI, an in-app coach where a deterministic rules-and-stats engine computes every number and the LLM only narrates it — so it cannot hallucinate your lifts. Expo + Supabase, Apple Health ingest, coach-facing sbl.us in design."</span></div>
-                  <div class="work-tags"><span class="tag">Expo</span><span class="tag">Supabase</span><span class="tag">HealthKit</span><span class="tag">LLM</span><span class="tag">0→1</span></div>
+                  <div class="code-line"><span class="ln-key">"desc"</span><span class="ln-punct">:</span> <span class="ln-string">"Training, sleep, fatigue and nutrition fused into one longitudinal model of a lifter. A deterministic pipeline — rules engine over per-exercise volume/intensity load, lagged cross-signal correlation with FDR control, readiness scoring — computes every number; Iris, the LLM layer, is structurally barred from arithmetic and may only narrate a computed verdict, so it cannot hallucinate a lift. Expo/React Native + Supabase with row-level security, HealthKit ingest, Hevy/CSV import."</span></div>
+                  <div class="work-tags"><span class="tag">Expo</span><span class="tag">Supabase RLS</span><span class="tag">HealthKit</span><span class="tag">Time-series</span><span class="tag">500+ waitlist</span></div>
                 </div>
               </div>
             </div>
@@ -300,14 +300,6 @@
             <div class="code-line"><span class="ln-comment">// projects.ts — click any block to expand</span></div>
             <div class="code-line">&nbsp;</div>
 
-            <div class="proj-stats-bar reveal">
-              <div class="ps-item"><span class="ps-num">11</span><span class="ps-label">projects</span></div>
-              <div class="ps-item"><span class="ps-num">9</span><span class="ps-label">public repos</span></div>
-              <div class="ps-item"><span class="ps-num">2</span><span class="ps-label">papers published</span></div>
-              <div class="ps-item"><span class="ps-num">10k+</span><span class="ps-label">users reached</span></div>
-              <div class="ps-item"><span class="ps-num">5</span><span class="ps-label">languages</span></div>
-            </div>
-
             <div class="code-line"><span class="ln-keyword">const</span> <span class="ln-var">projects</span> <span class="ln-punct">= [</span></div>
             <div class="code-line">&nbsp;</div>
 
@@ -340,16 +332,23 @@
               <div class="proj-body" id="proj-sblyou">
                 <div class="proj-content">
                   <div class="proj-metrics-row">
-                    <div class="proj-metric"><span class="pm-num">4</span><span class="pm-label">signals: lift/sleep/fatigue/food</span></div>
-                    <div class="proj-metric"><span class="pm-num">0</span><span class="pm-label">hallucinated numbers</span></div>
-                    <div class="proj-metric"><span class="pm-num">ALI</span><span class="pm-label">in-app coach</span></div>
+                    <div class="proj-metric"><span class="pm-num">500+</span><span class="pm-label">waitlist</span></div>
+                    <div class="proj-metric"><span class="pm-num">Build3</span><span class="pm-label">accepted · declined</span></div>
+                    <div class="proj-metric"><span class="pm-num">0</span><span class="pm-label">LLM-computed numbers</span></div>
+                  </div>
+                  <div class="proj-formula">
+                    <span class="formula-label">// the architectural constraint</span>
+                    <span class="formula-eq">logs → rules engine + stats → verdict → Iris(narrate)</span>
+                    <span class="formula-label">// the LLM never touches the arithmetic — it receives a computed verdict and renders prose</span>
                   </div>
                   <div class="proj-desc-block">
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Science-based lifting, handled for you. A rules engine plus correlation stats over your own logs produces every insight; ALI, the LLM layer, is only allowed to explain what the code already computed. Apple Health ingest for sleep and nutrition, Hevy/CSV import, deterministic verdicts and share cards."</span></div>
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">stack</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"Expo"</span><span class="ln-punct">, </span><span class="ln-string">"React Native"</span><span class="ln-punct">, </span><span class="ln-string">"Supabase"</span><span class="ln-punct">, </span><span class="ln-string">"HealthKit"</span><span class="ln-punct">, </span><span class="ln-string">"TypeScript"</span><span class="ln-punct">],</span></div>
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">next</span><span class="ln-punct">:</span> <span class="ln-string">"sbl.us — the coach-facing product"</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Most AI fitness apps hand the model your logs and hope. This one makes that impossible by construction. A deterministic pipeline owns every number: per-exercise volume-load and intensity tracking, e1RM estimation, acute:chronic workload ratios, lagged cross-signal correlation between sleep/nutrition and next-session performance with multiple-comparison control, and a readiness score derived from HealthKit recovery data. Only after the verdict is computed does Iris — the LLM layer — get called, and it receives the finished numbers as read-only context. It has no arithmetic path, so a hallucinated PR is not a bug class that exists here."</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">stack</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"Expo / React Native"</span><span class="ln-punct">, </span><span class="ln-string">"TypeScript"</span><span class="ln-punct">, </span><span class="ln-string">"Supabase + RLS"</span><span class="ln-punct">, </span><span class="ln-string">"Postgres"</span><span class="ln-punct">, </span><span class="ln-string">"HealthKit"</span><span class="ln-punct">],</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">ingest</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"Apple Health (sleep, nutrition)"</span><span class="ln-punct">, </span><span class="ln-string">"Hevy"</span><span class="ln-punct">, </span><span class="ln-string">"CSV"</span><span class="ln-punct">],</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">traction</span><span class="ln-punct">:</span> <span class="ln-string">"500+ waitlist · accepted into Build3, chose not to proceed"</span><span class="ln-punct">,</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">next</span><span class="ln-punct">:</span> <span class="ln-string">"sbl.us — coach-facing tier with client dashboards"</span></div>
                   </div>
-                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">Mobile</span><span class="tag">Supabase</span><span class="tag">Deterministic AI</span><span class="tag">Health</span></div>
+                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">React Native</span><span class="tag">Postgres RLS</span><span class="tag">Time-series</span><span class="tag">Deterministic AI</span><span class="tag">500+ waitlist</span></div>
                 </div>
               </div>
               <div class="code-line">&nbsp;&nbsp;<span class="ln-punct">},</span></div>
