@@ -87,7 +87,6 @@ const fileMap = {
   'work':     { file: 'work.json',   lang: 'JSON' },
   'projects': { file: 'projects.ts', lang: 'TypeScript' },
   'awards':   { file: 'awards.yml',  lang: 'YAML' },
-  'life':     { file: 'hobbies.jsx', lang: 'JavaScript JSX' },
   'contact':  { file: 'contact.sh',  lang: 'Shell Script' },
 };
 
