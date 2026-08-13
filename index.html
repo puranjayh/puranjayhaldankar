@@ -370,16 +370,21 @@
                     <div class="proj-metric"><span class="pm-num">33,455</span><span class="pm-label">matches trained on</span></div>
                   </div>
                   <div class="proj-formula">
-                    <span class="formula-label">// 7 hidden form states, forward algorithm</span>
+                    <span class="formula-label">// the form ladder — 7 latent states, learned not hand-written</span>
                     <span class="formula-eq">Poor → Below Avg → Weak → Average → Above Avg → Strong → Elite</span>
-                    <span class="formula-label">// 7×7 joint state grid + confidence + entropy → 60 features</span>
+                    <span class="formula-label">// a 7×7 heatmap of state means over the 7 form features recovers this ordering from the data alone</span>
                   </div>
                   <div class="proj-desc-block">
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Elo tells you who is better. It cannot tell you who is in form. This models form as a hidden Markov state per team, keeps the full distribution over all 7 states instead of collapsing to a point estimate, and feeds the joint 7×7 grid plus both entropies into a logistic head. Beats XGBoost and Random Forest by a significant margin on the same features; genuinely out-of-sample on all 104 World Cup 2026 fixtures, walk-forward."</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Elo answers who is better. It cannot answer who is in form. This models form as a latent Markov state per team, inferred by the forward algorithm from seven observable symptoms — EWA win rate and goal difference, results against strong opposition, scoreline volatility, and both momentum terms. The full posterior over all 7 states is kept rather than collapsed to a point estimate; the 7×7 joint grid for a fixture, plus each side's confidence and entropy, becomes a 60-feature description that a logistic head maps to W/D/L."</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">interpretability</span><span class="ln-punct">:</span> <span class="ln-punct">[</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-string">"Form ladder — 7×7 heatmap of standardized state means; the Poor→Elite ordering is recovered, not imposed"</span><span class="ln-punct">,</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-string">"Form trajectory — stacked-area of a team's posterior across a tournament, watching form move rung to rung; a scalar rating cannot show this"</span><span class="ln-punct">,</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-string">"Reliability diagram — predicted vs observed frequency for W/D/L, overlaid on Elo; the case for a calibrated probability over a point estimate"</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-punct">],</span></div>
                     <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">stack</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"Python"</span><span class="ln-punct">, </span><span class="ln-string">"hmmlearn"</span><span class="ln-punct">, </span><span class="ln-string">"scikit-learn"</span><span class="ln-punct">, </span><span class="ln-string">"McNemar / bootstrap CIs"</span><span class="ln-punct">],</span></div>
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">note</span><span class="ln-punct">:</span> <span class="ln-string">"Honest limitation: on raw pick accuracy it ties Elo. The edge is in probability quality — draws, calibration, confidence gating."</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">note</span><span class="ln-punct">:</span> <span class="ln-string">"Honest limitation: on raw pick accuracy it ties Elo — they agree on 205 of 211 matches. The edge is probability quality, not picking more winners: explicit draw probabilities, calibration, and a confidence knob Elo has no equivalent of."</span></div>
                   </div>
-                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">HMM</span><span class="tag">217 teams</span><span class="tag">Calibration</span><span class="tag">Paper in progress</span></div>
+                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">HMM</span><span class="tag">217 teams</span><span class="tag">Calibration</span><span class="tag">Interpretability</span><span class="tag">Paper in progress</span></div>
                 </div>
               </div>
               <div class="code-line">&nbsp;&nbsp;<span class="ln-punct">},</span></div>
@@ -416,22 +421,29 @@
               <div class="proj-header" onclick="toggleProject('ctc')">
                 <span class="proj-arrow">▶</span>
                 <span class="ln-punct">{</span>
-                <span class="ln-key">name</span><span class="ln-punct">:</span> <span class="ln-string">"CTC Hypoxia &amp; Circadian Mechanism"</span><span class="ln-punct">,</span>
+                <span class="ln-key">name</span><span class="ln-punct">:</span> <span class="ln-string">"Circadian &amp; Hypoxia Axes in CTC Metastasis"</span><span class="ln-punct">,</span>
                 <span class="ln-key">status</span><span class="ln-punct">:</span> <span class="ln-string building">"research"</span>
               </div>
               <div class="proj-body" id="proj-ctc">
                 <div class="proj-content">
                   <div class="proj-metrics-row">
-                    <div class="proj-metric"><span class="pm-num">306</span><span class="pm-label">single CTCs, 2 datasets</span></div>
-                    <div class="proj-metric"><span class="pm-num">3/5</span><span class="pm-label">findings survived de-confounding</span></div>
+                    <div class="proj-metric"><span class="pm-num">306</span><span class="pm-label">single CTCs integrated</span></div>
                     <div class="proj-metric"><span class="pm-num">p=0.0036</span><span class="pm-label">rest-phase proliferation</span></div>
+                    <div class="proj-metric"><span class="pm-num">p=0.41</span><span class="pm-label">hypoxia × circadian — independent</span></div>
+                  </div>
+                  <div class="proj-formula">
+                    <span class="formula-label">// the result: not one coupled pathway, but two unlinked ones</span>
+                    <span class="formula-eq">circadian timing ⊥ hypoxic survival</span>
+                    <span class="formula-label">// the apparent coupling was Simpson's paradox + leukocyte contamination</span>
                   </div>
                   <div class="proj-desc-block">
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Single-cell RNA-seq re-analysis of breast-cancer circulating tumor cells, integrating GSE126669 and GSE180097 via Harmony. The interesting part is what broke: two of three positive results turned out to be artifacts — cell-line composition (a textbook Simpson's paradox) and immune-cell contamination. What survives is a GSEA-validated hypoxia survival program and the independent reproduction of rest-phase CTCs being more proliferative."</span></div>
-                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">stack</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"R"</span><span class="ln-punct">, </span><span class="ln-string">"Seurat"</span><span class="ln-punct">, </span><span class="ln-string">"Harmony"</span><span class="ln-punct">, </span><span class="ln-string">"fgsea"</span><span class="ln-punct">, </span><span class="ln-string">"MSigDB"</span><span class="ln-punct">],</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">desc</span><span class="ln-punct">:</span> <span class="ln-string">"Rest-phase CTCs are known to be more aggressive; tumor hypoxia and neutrophil escort are separately implicated in metastasis. Whether these form one coupled pathway or independent mechanisms was unresolved. Integrating 306 single breast-cancer CTCs across xenograft and primary patient models shows they are entirely independent axes: rest-phase CTCs are significantly more proliferative (p=0.0036, consistent across all tumor sources), and a GSEA-validated hypoxia-survival program (HALLMARK_HYPOXIA, adj. p=0.02) shows no correlation with circadian phase (p=0.41)."</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">key_finding</span><span class="ln-punct">:</span> <span class="ln-string">"The apparent links between hypoxia, CTC clustering and neutrophil escort are computational artifacts. Source-aware modeling shows they arise from a Simpson's paradox rooted in differing baseline hypoxia across tumor models, compounded by leukocyte-specific contamination (S100A9) — together manufacturing the illusion of one unified mechanism."</span><span class="ln-punct">,</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">implication</span><span class="ln-punct">:</span> <span class="ln-string">"Systemic circadian timing and local microenvironmental stress drive metastasis through distinct, unlinked programs — and single-cell oncology needs source-controlled analysis to avoid inventing mechanisms."</span><span class="ln-punct">,</span></div>
+                    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">stack</span><span class="ln-punct">:</span> <span class="ln-punct">[</span><span class="ln-string">"R"</span><span class="ln-punct">, </span><span class="ln-string">"Seurat"</span><span class="ln-punct">, </span><span class="ln-string">"Harmony"</span><span class="ln-punct">, </span><span class="ln-string">"fgsea"</span><span class="ln-punct">, </span><span class="ln-string">"MSigDB Hallmark"</span><span class="ln-punct">],</span></div>
                     <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="ln-key">supervisor</span><span class="ln-punct">:</span> <span class="ln-string">"Dr. Sarita Poonia"</span></div>
                   </div>
-                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">scRNA-seq</span><span class="tag">Seurat</span><span class="tag">De-confounding</span><span class="tag">Oncology</span></div>
+                  <div class="work-tags" style="padding-left:1.5rem"><span class="tag">scRNA-seq</span><span class="tag">Seurat</span><span class="tag">GSEA</span><span class="tag">Confounder control</span><span class="tag">Oncology</span></div>
                 </div>
               </div>
               <div class="code-line">&nbsp;&nbsp;<span class="ln-punct">},</span></div>
